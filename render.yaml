@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: product-catalog-api
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false   # Set this in Render dashboard from your Neon connection string
